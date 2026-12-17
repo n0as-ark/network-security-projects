@@ -32,10 +32,9 @@ int main(int argc, char *argv[]){
         target.sin_port = htons(port);
         inet_pton(AF_INET, ip, &target.sin_addr);
 
-        // connecting;
+        // connecting
         if(connect(sock, (struct sockaddr *)&target, sizeof(target)) == 0){ 
             printf("Port %d is OPEN\n", port);
-       
         }
         
         // close the socket
