@@ -8,7 +8,7 @@
 
 int main(int argc, char *argv[]){
     if(argc != 4){  //3 arguments + program name are expected
-        fprintf(stderr,"Usage: %s <ip> <start_port> <end_port>");
+        fprintf(stderr,"Usage: %s <ip> <start_port> <end_port>\n", argv[0]);
         return 1;
     }
 
