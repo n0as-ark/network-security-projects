@@ -145,7 +145,6 @@ int main(int argc, char *argv[]){
         int count = 0;                  // how many sockets actually created
         int pending_count = 0;          // number of pending connects
 
-        
         // start a non-blocking connect for each port in this batch
         for(int port = base; port < base + BATCH_SIZE && port <= end_port; port++){
             struct conn c = start_connect(&target, port);
