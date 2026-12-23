@@ -22,6 +22,15 @@ int main(int argc, char *argv[]){
     int start_port = atoi(argv[2]);
     int end_port = atoi(argv[3]);
 
+    // build target address
+    struct sockaddr_in target;
+    memset(&target, 0, sizeof(target)); // zero out the address struct before filling it
+    target.sin_family = AF_INET;
+    if(inet_pton(AF_INET, ip, &target.sin_addr) != 1){  //check the return ad bail out on a bad address
+        fprintf(stderr, "Invalid IP address: %s\n", ip);
+        return 1;
+    }
+
     for(int port = start_port; port <= end_port; port++){
         int sock = socket(AF_INET, SOCK_STREAM, 0);        // open a socket(IPv4, TCP, default protocol)
         
@@ -35,15 +44,8 @@ int main(int argc, char *argv[]){
         int flags = fcntl(sock, F_GETFL);           // read the socket's current flags
         fcntl(sock, F_SETFL, flags | O_NONBLOCK);   // write the flags back with the non-blocking flag added
         
-        // build target address
-        struct sockaddr_in target;
-        memset(&target, 0, sizeof(target)); // zero out the address struct before filling it
-        target.sin_family = AF_INET;
+        
         target.sin_port = htons(port);
-        if(inet_pton(AF_INET, ip, &target.sin_addr) != 1){  //check the return ad bail out on a bad address
-            fprintf(stderr, "Invalid IP address: %s\n", ip);
-            return 1;
-        }
 
         // connecting
         int conn_status = connect(sock, (struct sockaddr *)&target, sizeof(target));
@@ -67,7 +69,7 @@ int main(int argc, char *argv[]){
                 if(write_status == 0){  // timeout expired with no answer
                     port_state = "FILTERED";
                 }else if(write_status > 0){ // connection attempt to the port finished
-                    // retireve the connect outcome off the socket
+                    // retrieve the connect outcome off the socket
                     int result;
                     socklen_t len = sizeof(result);
                     getsockopt(sock, SOL_SOCKET, SO_ERROR, &result, &len);
