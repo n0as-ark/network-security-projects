@@ -27,6 +27,29 @@ For example:
 
 It uses `connect()`, so it runs without root.
 
+## Packet Sniffers
+
+A packet sniffer built with libpcap that captures traffic off a network interface and prints a summary of each packet.
+
+- `sniffer_v1.c` captures IPv4 packets on a given interface and prints the source IP, destination IP, and protocol (TCP, UDP, or ICMP).
+
+### Building and running
+
+The sniffers are in the `Packet Sniffers` folder. From there:
+
+```
+gcc sniffer_v1.c -o sniffer -lpcap
+sudo ./sniffer <interface>
+```
+
+For example:
+
+```
+sudo ./sniffer en0
+```
+
+It captures raw packets, so it needs root (hence `sudo`) and the `-lpcap` flag to link the libpcap library.
+
 ## Disclaimer
 
 These tools are for learning and for use on systems I own or have permission to test. Scanning hosts or networks you do not have permission to scan may break the law or a provider's terms of service. Use them at your own risk. I am not responsible for any misuse or for any damage that comes from using this code.
