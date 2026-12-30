@@ -32,23 +32,25 @@ It uses `connect()`, so it runs without root.
 A packet sniffer built with libpcap that captures traffic off a network interface and prints a summary of each packet.
 
 - `sniffer_v1.c` captures IPv4 packets on a given interface and prints the source IP, destination IP, and protocol (TCP, UDP, or ICMP).
+- `sniffer_v2.c` parses the TCP and UDP headers to add source and destination ports, so each line shows `src:port -> dst:port`.
+- `sniffer_v3.c` adds an optional BPF filter, so it can capture only the traffic you ask for, such as a single port, host, or protocol.
 
 ### Building and running
 
 The sniffers are in the `Packet Sniffers` folder. From there:
 
 ```
-gcc sniffer_v1.c -o sniffer -lpcap
-sudo ./sniffer <interface>
+gcc sniffer_v3.c -o sniffer -lpcap
+sudo ./sniffer <interface> [filter]
 ```
 
 For example:
 
 ```
-sudo ./sniffer en0
+sudo ./sniffer en0 "tcp port 80"
 ```
 
-It captures raw packets, so it needs root (hence `sudo`) and the `-lpcap` flag to link the libpcap library.
+The filter is optional, and with no filter it captures everything. It captures raw packets, so it needs root (hence `sudo`) and the `-lpcap` flag to link the libpcap library.
 
 ## Disclaimer
 
