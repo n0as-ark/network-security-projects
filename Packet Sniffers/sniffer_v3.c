@@ -63,6 +63,7 @@ void got_packet(u_char *user, const struct pcap_pkthdr *header, const u_char *pa
     }
 }
 int main(int argc, char *argv[]){
+    setvbuf(stdout, NULL, _IONBF, 0);   // flush output immediately, no buffer
     if(argc != 2 && argc != 3){  // need an interface, with an optional filter
         fprintf(stderr, "Usage: %s <interface> [filter]\n", argv[0]);
         return 1;
@@ -100,7 +101,7 @@ int main(int argc, char *argv[]){
             pcap_close(handle);
             return 1;
         }
-        
+
         pcap_freecode(&fp);     // free the memory allocated for the compiled filter
     }
 
