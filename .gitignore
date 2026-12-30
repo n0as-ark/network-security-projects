@@ -1,0 +1,4 @@
+# raw packet captures (real traffic, keep local only)
+capture.txt
+*_icmp.txt
+*.pcap
